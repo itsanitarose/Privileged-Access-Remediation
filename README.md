@@ -45,3 +45,4 @@
 | 05 | `t.brennan` | Remove | Standard User (No admin role) | No recorded administrative activity or current business need. Global Admin privileges unnecessarily increase the impact of account compromise. |
 | 06 | `m.okafor-ext` | Remove | Disable and delete account immediately| Project finished, no MFA, external |
 | 07 | `svc-backup365` | Move to narrower role | Scoped app-only mailbox permissions (Permanent) | Nightly backups require mailbox access, not control over identity policies or billing. Use a dedicated application identity with only the permissions required for backups. |
+| 08 | `breakglass01` | Keep | Global Admin (Permanent) | Emergency access is necessary for business continuity. Replace MFA tied to Lopez's personal phone with a securely stored, organisation-controlled FIDO2 security key. |
