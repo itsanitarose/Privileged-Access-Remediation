@@ -51,24 +51,30 @@
 
 <BR>
 
-## 02. Break-Glass Account Design and Remediation
+## 02. Break-Glass Account Design
 
-Two dedicated emergency access accounts will be retained to ensure administrative access can be recovered if normal authentication or access controls fail.
-
-- **Accounts:** Exactly **two** cloud only accounts  `breakglass01` and `breakglass02`.
-- **Role:** Global Admin (Permanent).
+- **Accounts:** Two cloud-only accounts, `breakglass01` and `breakglass02`.
+- **Role:** Global Administrator (permanent).
 - **Purpose:** Emergency access only.
 - **Authentication:** Organisation-controlled FIDO2 security keys, independent of personal devices.
-- **Credential storage:** Separate, secure, fireproof safes accessible only to authorised personnel.
-- **Authorised personnel:** R. Lopez (IT Manager) and C. Wong (Security Engineer), documented in the incident response runbook.
-- **Monitoring and alerting:** Trigger an immediate alert on any sign-in attempt to either emergency account. Notify the IT Manager, Security Engineer and designated incident response contact.
-- **Incident response:** Verify the reason for use, review audit logs and escalate any unauthorised activity.
-- **Testing frequency:** At least every 90 days.
-  - Test sign-in and FIDO2 authentication for both emergency accounts.
-  - Verify that administrative recovery actions can be performed.
-  - Confirm alerts reach designated personnel within five minutes.
-  - Rotate passwords after emergency use or suspected exposure.
-  - Document test results and resolve any identified issues.
+- **Credential storage:** Each account has its own security key and long, randomly generated password, stored in secure, fireproof safes at separate physical locations. No credentials stored in shared digital files.
+- **Authorised personnel:** R. Lopez (IT Manager) and C. Wong (Security Engineer), with a designated deputy documented in the incident response runbook.
+- **Authorisation:** A documented reason and agreement from a second authorised person where available. Emergency recovery must not be delayed if approval cannot be obtained.
+- **Conditional Access:** Exclude both accounts from policies that could block or restrict emergency sign-in.
+- **Monitoring and alerting:** Alert on every successful or failed sign-in attempt. Notify the IT Manager, Security Engineer and incident response contact via email and SMS.
+- **Incident response:** Verify the reason for use, review audit logs, escalate unauthorised activity, inform the CEO and rotate passwords after emergency use or suspected exposure.
+
+### Testing
+
+At least every 90 days:
+
+- Test sign-in and FIDO2 authentication for both accounts, one at a time.
+- Verify that administrative recovery actions can be performed.
+- Confirm alerts reach designated personnel within five minutes.
+- Review authorised personnel and credential accessibility.
+- Document results and obtain sign-off from the Security Engineer.
+
+Reference: [Microsoft Entra emergency access account guidance](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access)
 
 <BR>
 
@@ -85,7 +91,9 @@ Exclude both accounts from Conditional Access policies that could prevent emerge
 
 <BR>
 
-### Questions Before Changing Access
+### Backup service account (#7)
+
+**Questions Before Changing Access**
 
 1. What are the minimum permissions required for `svc-backup365` to perform nightly mailbox backups and restore data without Global Admin privileges?
 
@@ -94,7 +102,7 @@ Exclude both accounts from Conditional Access policies that could prevent emerge
 <BR>
    
 
-### Proposed Remediation
+**Proposed Remediation**
 
 Replace `svc-backup365` with a dedicated service principal or managed identity, using certificate based authentication where a managed identity is not supported.
 
@@ -133,3 +141,13 @@ As part of our cyber insurance renewal on 18 December, we're removing unnecessar
 Your position as CEO makes you a potential phishing target, and this level of privilege could allow an attacker to take control of our identity environment and gain access to sensitive data.
 
 Your ability to approve purchases will remain unaffected, but please confirm by Wednesday whether any other business activities rely on this access so IT can manage the transition without disruption.
+
+<BR>
+
+## 06. Cyber Insurance Renewal
+
+**After Work Is Complete**
+
+Northwind Health has two permanent Global Administrator assignments, reserved exclusively for cloud-only emergency access accounts, and one eligible assignment held by the IT Manager.
+
+Emergency accounts are protected by organisation-controlled FIDO2 security keys, credentials secured at separate physical locations, alerts on successful and failed sign-ins and testing every 90 days; the IT Manager's access requires MFA, documented justification, independent approval and activation limited to the duration of the task.
