@@ -1,7 +1,6 @@
 # Privileged Access Remediation
-**Outcome:** <BR>
-
-**IAM skills demonstrated:** `Least Privilege for Admins` ⋅ `JIT Access`   `Emergency (break-glass) accounts`  `Hard conversation with a Senior Leader`
+**Outcome:** Proposed reduction from 11 Global Admin accounts to 3: two **permanent emergency accounts** and one **JIT-eligible administrator.**<BR><BR>
+**IAM skills demonstrated:** `Least Privilege for Admins` ⋅ `JIT Access`   `Emergency (break-glass) accounts`  `Senior Leader hard conversation`
 
 <br>
 
@@ -108,12 +107,21 @@ If application based authentication is unsupported, temporarily restrict the exi
 
 ## 04. Order of Work
 
+**Target remediation window:** 30 November to 4 December 2026. The week of 7–11 December is contingency only.
+
 | Priority | Action | Reasoning |
 |---|---|---|
-| 1 | Verify working administrative and emergency access. Export current role assignments and relevant audit logs. | Prevent administrative lockout and preserve evidence. |
-| 2 | Immediately offboard `m.okafor-ext`. Secure `breakglass02` and then `breakglass01`, validating authentication and alerting for each account before proceeding. | Address the highest-risk exposures while preserving emergency recovery. |
-| 3 | Contact the backup service owner and vendor. Confirm permission and authentication requirements. Monitor existing account activity until migration. | Address service account risk without interrupting nightly backups. |
-| 4 | Inform the CEO and remove his Global Admin role. Reassign Helpdesk and Finance accounts and strengthen MFA. | Remove unjustified privileges with minimal operational disruption. |
-| 5 | Create Huang's dedicated admin account, reassign Wong's privileges and configure JIT access. Remove Lopez's permanent Global Admin assignment last, once replacement access and emergency recovery have been verified. | Reduce standing privileges without losing administrative access. |
-| 6 | Migrate the backup service and validate backup and restoration. If testing fails, retain temporarily restricted access under an approved, time-limited exception. | Maintain business continuity without accepting excessive privileges indefinitely. |
-| 7 | Re-export role assignments, verify JIT activation and emergency alerts, document outstanding risks and prepare the insurer's response. | Confirm the effectiveness of remediation before reporting the outcome. |
+| 1 | Immediately offboard `m.okafor-ext`: disable the account, revoke sessions, remove Global Admin privileges, preserve audit logs and review activity since 14 August. | Critical external access with no MFA and no remaining business justification. |
+| 2 | Export current role assignments and verify working administrative and emergency access. Secure `breakglass02` followed by `breakglass01`. Rotate the exposed password before removing it from `Passwords.xlsx`, register FIDO2 keys, store them securely and separately, and test sign-in and alerting. | Address exposed credentials and establish reliable emergency access before further administrative role changes. |
+| 3 | Initiate the workload identity assessment for `svc-backup365` with the application owner and vendor (Section 03). Monitor its sign-in activity pending migration. Brief the CEO on the same day. | Start resolving third-party dependencies early and manage stakeholder expectations. |
+| 4 | Create and test Huang's dedicated JIT admin account, then remove administrative privileges from `j.huang`. | Separate everyday activities from privileged administration while maintaining operational access. |
+| 5 | Remove the CEO's Global Admin role. Reassign Helpdesk accounts to Helpdesk Admin (Permanent) and Finance to Billing Admin (JIT). Replace SMS with stronger MFA. | Remove unjustified privileges with minimal business disruption. |
+| 6 | Assign Wong Security Admin (JIT) and Global Reader (Permanent). Validate replacement access and remove his Global Admin assignment. Configure Lopez's Global Admin eligibility and approval workflow, remove his permanent assignment and verify successful JIT activation. | Reduce standing privileges while preserving administrative and emergency access. |
+| 7 | Migrate `svc-backup365` to a least-privilege application identity. Validate backup and restoration functionality, remove its Global Admin assignment and retire the original account. | Reduce non-human identity risk while maintaining business continuity. |
+| 8 | Verify final role assignments, JIT activation and emergency alerts. Document outstanding risks and prepare the insurer's response. | Confirm remediation effectiveness before the 18 December deadline. |
+
+**Contingency:** If vendor dependencies or restoration testing delay the backup migration, move the cutover to 7–11 December. Maintain interim controls, including sign-in alerts, approved source IP restrictions where supported and secure credential storage. Document the exception, its owner, remaining risk and completion deadline.
+
+**Accepted risk:** Lopez is the only administrator eligible to activate Global Admin for routine operations. Two independently protected emergency accounts provide recovery access if JIT activation is unavailable.
+
+
