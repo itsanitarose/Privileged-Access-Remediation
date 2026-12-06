@@ -43,3 +43,4 @@
 | 03 | `p.adeyemi` | Move to narrower role | Helpdesk Admin (Permanent) | Password resets require limited privileges. Preserves daily helpdesk efficiency while removing full administrative control. Upgrade MFA from SMS to phishing-resistant MFA. |
 | 04 | `s.kim` | Move to narrower role | Helpdesk Admin (Permanent) | Restricts privileges to non-admin password resets, removing unnecessary tenant-wide administrative control. Upgrade MFA from SMS to Authenticator app. |
 | 05 | `t.brennan` | Remove | Standard User (No admin role) | No recorded administrative activity or current business need. Global Admin privileges unnecessarily increase the impact of account compromise. |
+| 06 | `m.okafor-ext` | Remove | Disable and delete account | The external consultant's project ended in August 2026. Continued Global Admin access without MFA makes immediate offboarding critical. |
