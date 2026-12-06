@@ -49,3 +49,16 @@
 | 09 | `breakglass02` | Keep | Global Admin (Permanent) | Emergency access is necessary. Rotate the exposed password, remove it from the shared spreadsheet and secure the account with an organisation controlled FIDO2 security key. |
 | 10 | `admin.cwong` | Move to narrower role | Global Reader (Permanent) + Security Admin (JIT) | Permanent read-only access supports routine monitoring and investigation, while JIT Security Admin access allows policy changes only when required. |
 | 11 | `f.diaz` | Move to narrower role | Billing Admin (Eligible / JIT) | Licence billing is infrequent and does not require Global Admin privileges. JIT elevation provides access only when needed. |
+
+<BR>
+
+## 02. Break-Glass Account Design
+
+Two dedicated emergency access accounts will be retained to ensure administrative access can be recovered if normal authentication or access controls fail.
+
+- **Accounts:** `breakglass01` and `breakglass02`.
+- **Role:** Global Admin (Permanent).
+- **Purpose:** Emergency access only.
+- **Authentication:** Organisation-controlled FIDO2 security keys, independent of personal devices.
+- **Credential storage:** Separate, secure, fireproof safes accessible only to authorised personnel.
+- **Authorised personnel:** R. Lopez (IT Manager) and C. Wong (Security Engineer), documented in the incident response runbook.
