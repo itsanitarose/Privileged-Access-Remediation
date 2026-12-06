@@ -99,8 +99,7 @@ Exclude both accounts from Conditional Access policies that could prevent emerge
 
 Replace `svc-backup365` with a dedicated service principal or managed identity, using certificate based authentication where a managed identity is not supported.
 
-Grant only the Exchange Online application permissions required for mailbox backup and restoration, scoped to the required mailboxes.
-
+Restrict application permissions to the required mailboxes using [Exchange Online Application RBAC](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac).
 Validate backup and restoration functionality before removing Global Admin privileges and decommissioning the original account.
 
 If application based authentication is unsupported, temporarily restrict the existing service account to the minimum required permissions, rotate its password, restrict sign in to the approved backup server and establish a migration deadline.
