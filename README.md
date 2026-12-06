@@ -56,7 +56,7 @@
 
 Two dedicated emergency access accounts will be retained to ensure administrative access can be recovered if normal authentication or access controls fail.
 
-- **Accounts: **Exactly **two** cloud only accounts  `breakglass01` and `breakglass02`.
+- **Accounts:** Exactly **two** cloud only accounts  `breakglass01` and `breakglass02`.
 - **Role:** Global Admin (Permanent).
 - **Purpose:** Emergency access only.
 - **Authentication:** Organisation-controlled FIDO2 security keys, independent of personal devices.
@@ -64,3 +64,9 @@ Two dedicated emergency access accounts will be retained to ensure administrativ
 - **Authorised personnel:** R. Lopez (IT Manager) and C. Wong (Security Engineer), documented in the incident response runbook.
 - **Monitoring and alerting:** Trigger an immediate alert on any sign-in attempt to either emergency account. Notify the IT Manager, Security Engineer and designated incident response contact.
 - **Incident response:** Verify the reason for use, review audit logs and escalate any unauthorised activity.
+- **Testing frequency:** At least every 90 days.
+  - Test sign-in and FIDO2 authentication for both emergency accounts.
+  - Verify that administrative recovery actions can be performed.
+  - Confirm alerts reach designated personnel within five minutes.
+  - Rotate passwords after emergency use or suspected exposure.
+  - Document test results and resolve any identified issues.
