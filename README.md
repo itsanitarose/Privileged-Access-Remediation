@@ -151,3 +151,15 @@ Your ability to approve purchases will remain unaffected, but please confirm by 
 Northwind Health has two permanent Global Administrator assignments, reserved exclusively for cloud-only emergency access accounts, and one eligible assignment held by the IT Manager.
 
 Emergency accounts are protected by organisation-controlled FIDO2 security keys, credentials secured at separate physical locations, alerts on successful and failed sign-ins and testing every 90 days; the IT Manager's access requires MFA, documented justification, independent approval and activation limited to the duration of the task.
+
+<BR>
+
+## 07. Privileged Account Risk
+
+Both Huang and Lopez hold the same level of privilege, but their exposure to attack differs.
+
+Huang uses his everyday account for email, browsing and messaging, increasing his exposure to phishing, malicious attachments and session theft. If compromised, an attacker could gain Global Administrator access even when Huang is not performing administrative work.
+
+Lopez's dedicated administrator account reduces that exposure, although the impact of compromise remains equally serious.
+
+Separating administrative identities reduces the likelihood of compromise, while narrower roles and JIT activation limit the privileges available to an attacker.
