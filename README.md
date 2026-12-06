@@ -84,6 +84,8 @@ Verify that `breakglass01` is accessible before securing `breakglass02`. Priorit
 
 Exclude both accounts from Conditional Access policies that could prevent emergency sign-in.
 
+<BR>
+
 ## 03. Backup Service Account Remediation
 
 ### Questions Before Changing Access
@@ -91,3 +93,16 @@ Exclude both accounts from Conditional Access policies that could prevent emerge
 1. What exact permissions does `svc-backup365` require to perform nightly mailbox backups and restore data without Global Admin privileges?
 
 2. Does the backup tool support application-based authentication using a certificate or managed identity instead of a username and never-expiring password?
+
+<BR>
+   
+
+### Proposed Remediation
+
+Replace `svc-backup365` with a dedicated service principal or managed identity, using certificate based authentication where a managed identity is not supported.
+
+Grant only the Exchange Online application permissions required for mailbox backup and restoration, scoped to the required mailboxes.
+
+Validate backup and restoration functionality before removing Global Admin privileges and decommissioning the original account.
+
+If application based authentication is unsupported, temporarily restrict the existing service account to the minimum required permissions, rotate its password, restrict sign in to the approved backup server and establish a migration deadline.
