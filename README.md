@@ -39,5 +39,5 @@
 | # | Account | Decision | Target Role & Access Type | Reasoning |
 |---|---|---|---|---|
 | 01 | `admin.rlopez` | Keep | Global Admin (Eligible / JIT) | The IT Manager may require occasional full administrative access. JIT elevation with MFA and justification removes permanent Global Admin privileges. |
-
+| 02 | `j.huang` | Remove | Standard user; separate admin account with task-specific roles (JIT) | Combining everyday activities with Global Admin access increases exposure to phishing and credential compromise. Separate accounts and time-limited privileges reduce this risk. |
 
