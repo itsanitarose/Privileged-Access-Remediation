@@ -106,3 +106,17 @@ Grant only the Exchange Online application permissions required for mailbox back
 Validate backup and restoration functionality before removing Global Admin privileges and decommissioning the original account.
 
 If application based authentication is unsupported, temporarily restrict the existing service account to the minimum required permissions, rotate its password, restrict sign in to the approved backup server and establish a migration deadline.
+
+<BR>
+
+## 04. Order of Work
+
+| Priority | Action | Reasoning |
+|---|---|---|
+| 1 | Verify working administrative and emergency access. Export current role assignments and relevant audit logs. | Prevent administrative lockout and preserve evidence. |
+| 2 | Immediately offboard `m.okafor-ext`. Secure `breakglass02` and then `breakglass01`, validating authentication and alerting for each account before proceeding. | Address the highest-risk exposures while preserving emergency recovery. |
+| 3 | Contact the backup service owner and vendor. Confirm permission and authentication requirements. Monitor existing account activity until migration. | Address service account risk without interrupting nightly backups. |
+| 4 | Inform the CEO and remove his Global Admin role. Reassign Helpdesk and Finance accounts and strengthen MFA. | Remove unjustified privileges with minimal operational disruption. |
+| 5 | Create Huang's dedicated admin account, reassign Wong's privileges and configure JIT access. Remove Lopez's permanent Global Admin assignment last, once replacement access and emergency recovery have been verified. | Reduce standing privileges without losing administrative access. |
+| 6 | Migrate the backup service and validate backup and restoration. If testing fails, retain temporarily restricted access under an approved, time-limited exception. | Maintain business continuity without accepting excessive privileges indefinitely. |
+| 7 | Re-export role assignments, verify JIT activation and emergency alerts, document outstanding risks and prepare the insurer's response. | Confirm the effectiveness of remediation before reporting the outcome. |
