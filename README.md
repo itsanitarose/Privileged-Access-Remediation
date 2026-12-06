@@ -83,3 +83,11 @@ Two dedicated emergency access accounts will be retained to ensure administrativ
 Verify that `breakglass01` is accessible before securing `breakglass02`. Prioritise the exposed credentials and make changes to one account at a time to preserve emergency access.
 
 Exclude both accounts from Conditional Access policies that could prevent emergency sign-in.
+
+## 03. Backup Service Account Remediation
+
+### Questions Before Changing Access
+
+1. What exact permissions does `svc-backup365` require to perform nightly mailbox backups and restore data without Global Admin privileges?
+
+2. Does the backup tool support application-based authentication using a certificate or managed identity instead of a username and never-expiring password?
