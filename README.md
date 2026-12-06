@@ -52,7 +52,7 @@
 
 <BR>
 
-## 02. Break-Glass Account Design
+## 02. Break-Glass Account Design and Remediation
 
 Two dedicated emergency access accounts will be retained to ensure administrative access can be recovered if normal authentication or access controls fail.
 
@@ -70,3 +70,16 @@ Two dedicated emergency access accounts will be retained to ensure administrativ
   - Confirm alerts reach designated personnel within five minutes.
   - Rotate passwords after emergency use or suspected exposure.
   - Document test results and resolve any identified issues.
+
+<BR>
+
+### Emergency Account Remediation 
+
+| Account | Remediation |
+|---|---|
+| `breakglass01` | Remove authentication tied to Lopez's personal phone. Register an organisation-controlled FIDO2 security key and verify successful access. |
+| `breakglass02` | Rotate the exposed password immediately, revoke existing sessions, remove credentials from the shared spreadsheet, review sign-in and audit logs for misuse, and register an organisation-controlled FIDO2 security key. |
+
+Verify that `breakglass01` is accessible before securing `breakglass02`. Prioritise the exposed credentials and make changes to one account at a time to preserve emergency access.
+
+Exclude both accounts from Conditional Access policies that could prevent emergency sign-in.
