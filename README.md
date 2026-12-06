@@ -1,12 +1,13 @@
-# Global Admin Cleanup
+# Privileged Access Remediation
+**Outcome:** <BR>
 
-**IAM skills demonstrated:** Least privilege for admins, just-in-time access, emergency (break-glass) accounts, and a hard conversation with a senior leader.
+**IAM skills demonstrated:** `Least Privilege for Admins` ⋅ `JIT Access`   `Emergency (break-glass) accounts`  `Hard conversation with a Senior Leader`
+
+<br>
 
 ## 🎫 The Ticket
 
-It's 30 November 2026, my 9th week at Northwind Health.
 
-My manager writes:
 
 > Our cyber insurer’s renewal form asks: “How many accounts hold the highest administrator role in your identity system, and how is that access protected?” I counted eleven, and I don’t want to write that down. Tell me who should keep it, what everyone else gets instead, and how we handle emergencies. The form is due on 18 December.
 
@@ -33,37 +34,10 @@ My manager writes:
 
 <BR>
 
-## What's the Risk?
+## 1. Decisions for All Eleven Global Admin Accounts
+
+| # | Account | Decision | Target Role & Access Type | Reasoning |
+|---|---|---|---|---|
+| 01 | `admin.rlopez` | Keep | Global Admin (Eligible / JIT) | The IT Manager may require occasional full administrative access. JIT elevation with MFA and justification removes permanent Global Admin privileges. |
 
 
-
-## The Investigation
-Questions to guide my investigation:
-
-1. ?
-2. ?
-3. ?
-4. ?
-5. ?
-
-<BR>
-
-## What I Found
-
-
-<BR>
-
-## Decisions & Recommendations
-
-
-
-<BR>
-
-
-## Reflection & Next Steps
-
-
-<BR>
-
-
-## Explore the Investigation
