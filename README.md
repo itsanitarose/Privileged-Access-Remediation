@@ -86,13 +86,11 @@ Exclude both accounts from Conditional Access policies that could prevent emerge
 
 <BR>
 
-## 03. Backup Service Account Remediation
-
 ### Questions Before Changing Access
 
-1. What exact permissions does `svc-backup365` require to perform nightly mailbox backups and restore data without Global Admin privileges?
+1. What are the minimum permissions required for `svc-backup365` to perform nightly mailbox backups and restore data without Global Admin privileges?
 
-2. Does the backup tool support application-based authentication using a certificate or managed identity instead of a username and never-expiring password?
+2. Who owns and manages the backup application, and does the tool support application-based authentication using a certificate or managed identity instead of a username and never-expiring password?
 
 <BR>
    
