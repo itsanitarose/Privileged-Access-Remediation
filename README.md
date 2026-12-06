@@ -22,6 +22,9 @@
 
 **🛡️ Decision**
 
+Reserve permanent Global Administrator access for emergency recovery only. Assign narrower roles based on operational needs, separate administrative identities from everyday accounts and migrate the backup service to a least-privilege workload identity.
+
+**JIT:** Eligible roles are activated only for the duration of the task, with MFA and a documented reason. Global Admin elevation requires approval from a separate authorised administrator.
 
 </td>
 </tr>
@@ -42,7 +45,7 @@
 | 03 | `p.adeyemi` | Move to narrower role | Helpdesk Admin (Permanent) | Password resets require limited privileges. Preserves daily helpdesk efficiency while removing full administrative control. Upgrade MFA from SMS to phishing-resistant MFA. |
 | 04 | `s.kim` | Move to narrower role | Helpdesk Admin (Permanent) | Restricts privileges to non-admin password resets, removing unnecessary tenant-wide administrative control. Upgrade MFA from SMS to Authenticator app. |
 | 05 | `t.brennan` | Remove | Standard User (No admin role) | No recorded administrative activity or current business need. Global Admin privileges unnecessarily increase the impact of account compromise. |
-| 06 | `m.okafor-ext` | Remove | Disable and delete account immediately| Project finished, no MFA, external |
+| 06 | `m.okafor-ext` | Remove |Disable immediately; delete after investigation and evidence preservation| Project finished, no MFA, external |
 | 07 | `svc-backup365` | Move to narrower role | Scoped app-only mailbox permissions (Permanent) | Nightly backups require mailbox access, not control over identity policies or billing. Use a dedicated application identity with only the permissions required for backups. |
 | 08 | `breakglass01` | Keep | Global Admin (Permanent) | Emergency access is necessary for business continuity. Replace MFA tied to Lopez's personal phone with a securely stored, organisation controlled FIDO2 security key. |
 | 09 | `breakglass02` | Keep | Global Admin (Permanent) | Emergency access is necessary. Rotate the exposed password, remove it from the shared spreadsheet and secure the account with an organisation controlled FIDO2 security key. |
@@ -91,7 +94,7 @@ Exclude both accounts from Conditional Access policies that could prevent emerge
 
 <BR>
 
-### Backup service account (#7)
+## 03. Backup service account (#7)
 
 **Questions Before Changing Access**
 
@@ -113,7 +116,7 @@ If application based authentication is unsupported, temporarily restrict the exi
 
 <BR>
 
-## 03. Order of Work and CEO Message
+## 04. Order of Work and CEO Message
 
 **Target remediation window:** 30 November to 4 December 2026. The week of 7–11 December is contingency only.
 
@@ -144,7 +147,7 @@ Your ability to approve purchases will remain unaffected, but please confirm by 
 
 <BR>
 
-## 06. Cyber Insurance Renewal
+## 05. Cyber Insurance Renewal
 
 **After Work Is Complete**
 
@@ -154,7 +157,7 @@ Emergency accounts are protected by organisation-controlled FIDO2 security keys,
 
 <BR>
 
-## 07. Privileged Account Risk
+## 06. Privileged Account Risk
 
 Both Huang and Lopez hold the same level of privilege, but their exposure to attack differs.
 
