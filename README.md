@@ -33,7 +33,7 @@
 
 <BR>
 
-## 1. Decisions for All Eleven Global Admin Accounts
+## 01. Privileged Access Review
 
 | # | Account | Decision | Target Role & Access Type | Reasoning |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@ If application based authentication is unsupported, temporarily restrict the exi
 
 <BR>
 
-## 04. Order of Work
+## 03. Order of Work and CEO Message
 
 **Target remediation window:** 30 November to 4 December 2026. The week of 7–11 December is contingency only.
 
@@ -124,4 +124,12 @@ If application based authentication is unsupported, temporarily restrict the exi
 
 **Accepted risk:** Lopez is the only administrator eligible to activate Global Admin for routine operations. Two independently protected emergency accounts provide recovery access if JIT activation is unavailable.
 
+### Communication to the CEO
 
+Hi T. Brennan,
+
+As part of our cyber insurance renewal on 18 December, we're removing unnecessary Global Administrator access, including yours, which was granted in 2024 for a single purchase approval.
+
+Your position as CEO makes you a potential phishing target, and this level of privilege could allow an attacker to take control of our identity environment and gain access to sensitive data.
+
+Your ability to approve purchases will remain unaffected, but please confirm by Wednesday whether any other business activities rely on this access so IT can manage the transition without disruption.
