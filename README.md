@@ -48,3 +48,4 @@
 | 08 | `breakglass01` | Keep | Global Admin (Permanent) | Emergency access is necessary for business continuity. Replace MFA tied to Lopez's personal phone with a securely stored, organisation controlled FIDO2 security key. |
 | 09 | `breakglass02` | Keep | Global Admin (Permanent) | Emergency access is necessary. Rotate the exposed password, remove it from the shared spreadsheet and secure the account with an organisation controlled FIDO2 security key. |
 | 10 | `admin.cwong` | Move to narrower role | Global Reader (Permanent) + Security Admin (JIT) | Permanent read-only access supports routine monitoring and investigation, while JIT Security Admin access allows policy changes only when required. |
+| 11 | `f.diaz` | Move to narrower role | Billing Admin (Eligible / JIT) | Licence billing is infrequent and does not require Global Admin privileges. JIT elevation provides access only when needed. |
